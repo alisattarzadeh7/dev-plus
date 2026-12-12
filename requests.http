@@ -1,0 +1,24 @@
+
+
+
+
+@baseUrl = http://localhost:3000/api
+
+### Create user
+
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Ali",
+  "email": "ali@example.com",
+  "password": "secure-password-123"
+}
+
+### Get users
+
+GET {{baseUrl}}/users
+
+### Get user by ID
+
+GET {{baseUrl}}/users/REPLACE_WITH_UUID
