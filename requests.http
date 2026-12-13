@@ -22,3 +22,40 @@ GET {{baseUrl}}/users
 ### Get user by ID
 
 GET {{baseUrl}}/users/REPLACE_WITH_UUID
+
+
+
+
+
+
+@baseUrl = http://localhost:3000/api
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "secure-password-123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "secure-password-123"
+}
+
+> {%
+    client.global.set("accessToken", response.body.accessToken);
+%}
+
+### Get current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Unauthorized request
+GET {{baseUrl}}/auth/me

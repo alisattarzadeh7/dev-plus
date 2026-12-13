@@ -76,5 +76,11 @@ export class UsersService {
     }
 
 
+    async findByEmailForAuth(email:string) : Promise<User | null> {
+        return this.userRepository.createQueryBuilder('user').addSelect('user.passwordHash').where('user.email = :email',{
+            email:email.trim().toLowerCase()
+        }).getOne();
+    }
+
 
 }
