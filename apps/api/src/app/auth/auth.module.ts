@@ -6,10 +6,13 @@ import {ConfigModule, ConfigService} from "@nestjs/config";
 import {AuthService} from "./auth.service";
 import { AuthController } from './auth.controller';
 import {JwtStrategy} from "./strategies/jwt.strategy";
+import { SessionsModule } from "../sessions/sessions.module"
+
 
 @Module({
     imports:[
         UsersModule,
+        SessionsModule,
         PassportModule,
         JwtModule.registerAsync({
             imports: [ConfigModule],

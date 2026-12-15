@@ -1,4 +1,5 @@
-import {Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn} from "typeorm";
+import {Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn} from "typeorm";
+import {Session} from "../../sessions/entities/session.entity";
 
 @Entity('users')
 export class User{
@@ -20,6 +21,9 @@ export class User{
 
     @UpdateDateColumn({ type:'timestamp'})
     updatedAt!: Date;
+
+    @OneToMany(() => Session, (session) => session.user)
+    sessions!: Session[];
 
 
 }
